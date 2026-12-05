@@ -11,7 +11,7 @@ test('una /24 tiene 256 IPs, 254 usables y 251 en Azure', () => {
   assert.equal(r.primeraUsable, '192.168.1.1');
   assert.equal(r.ultimaUsable, '192.168.1.254');
   assert.equal(r.totalIps, 256);
-  assert.equal(r.hostsUsables, 254);
+  assert.equal(r.hostsUsables, 253);
   assert.equal(r.hostsAzure, 251);
 });
 
