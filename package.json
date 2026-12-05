@@ -1,0 +1,10 @@
+{
+  "name": "calculadora-cidr",
+  "version": "1.0.0",
+  "description": "Calculadora de subredes CIDR con IPs utilizables en Azure. Proyecto de práctica de CI/CD con GitHub Actions.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

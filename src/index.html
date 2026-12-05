@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora CIDR</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b0b0c; color: #ededed; max-width: 560px; margin: 3rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+    p.sub { color: #9a9a9a; margin-top: 0; }
+    form { display: flex; gap: .5rem; margin: 1.5rem 0; }
+    input { flex: 1; padding: .6rem .8rem; font-size: 1rem; background: #161618; color: inherit; border: 1px solid #333; border-radius: 6px; }
+    button { padding: .6rem 1rem; font-size: 1rem; background: #ededed; color: #0b0b0c; border: 0; border-radius: 6px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: .5rem 0; border-bottom: 1px solid #222; }
+    td:last-child { text-align: right; font-family: ui-monospace, monospace; }
+    .error { color: #ff6b6b; }
+  </style>
+</head>
+<body>
+  <h1>Calculadora CIDR</h1>
+  <p class="sub">Escribe una red y verás sus datos, también cuántas IPs puedes usar en una subred de Azure.</p>
+
+  <form id="formulario">
+    <input id="entrada" value="10.0.1.0/24" aria-label="Red en notación CIDR" autocomplete="off">
+    <button type="submit">Calcular</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script type="module">
+    import { calcularCidr } from './cidr.js';
+
+    const etiquetas = {
+      red: 'Red', mascara: 'Máscara', broadcast: 'Broadcast',
+      primeraUsable: 'Primera IP usable', ultimaUsable: 'Última IP usable',
+      totalIps: 'Total de IPs', hostsUsables: 'Hosts usables', hostsAzure: 'Usables en Azure (reserva 5)',
+    };
+
+    function mostrar() {
+      const caja = document.getElementById('resultado');
+      try {
+        const r = calcularCidr(document.getElementById('entrada').value);
+        const filas = Object.entries(etiquetas).map(([clave, texto]) => {
+          const valor = r[clave] ?? 'no válida (mín. /29)';
+          return `<tr><td>${texto}</td><td>${valor}</td></tr>`;
+        });
+        caja.innerHTML = `<table>${filas.join('')}</table>`;
+      } catch (e) {
+        caja.innerHTML = '<p class="error"></p>';
+        caja.firstChild.textContent = e.message;
+      }
+    }
+
+    document.getElementById('formulario').addEventListener('submit', (e) => { e.preventDefault(); mostrar(); });
+    mostrar();
+  </script>
+</body>
+</html>
